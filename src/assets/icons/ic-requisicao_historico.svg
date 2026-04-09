@@ -1,0 +1,11 @@
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 0V2H7V6H6V8H5V6H4V2H5V0H6Z" fill="#28AF67"/>
+<path d="M2 3V6H3V11H2V14H1V11H0V6H1V3H2Z" fill="#FF4949"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 8H10V10H8V12H10V14H12V12H14V10H12V8Z" fill="url(#paint0_linear_115_4878)"/>
+<defs>
+<linearGradient id="paint0_linear_115_4878" x1="11" y1="8" x2="11" y2="14" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DFDFDF"/>
+<stop offset="1" stop-color="#B1B1B1"/>
+</linearGradient>
+</defs>
+</svg>
