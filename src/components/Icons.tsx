@@ -5,7 +5,7 @@ export function IcRaioxDaAutomaO({ width = 16, height = 16 }: { width?: number; 
   return (
     <><svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clipPath="url(#clip0_115_4943)">
-<foreignObject x="-3" y="-3.0061" width="22" height="22"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.5px);clip-path:url(#bgblur_2_115_4943_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="3">
+<foreignObject x="-3" y="-3.0061" width="22" height="22"><div style={{ backdropFilter: 'blur(1.5px)', clipPath: 'url(#bgblur_2_115_4943_clip_path)', height: '100%', width: '100%' }}></div></foreignObject><g data-figma-bg-blur-radius="3">
 <g clipPath="url(#clip1_115_4943)">
 <rect y="-0.00610352" width="16" height="16" rx="2" fill="url(#paint0_linear_115_4943)" fillOpacity="0.2"/>
 <g filter="url(#filter1_f_115_4943)" style={{ mixBlendMode: "soft-light" }}>
