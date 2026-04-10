@@ -256,7 +256,7 @@ export default function Canvas({ view, addItem, onAddConsumed }: CanvasProps) {
   return (
     <div className="canvas" onClick={() => setShowMenu(null)}>
       {/* Start */}
-      <div className="canvas-label">Início</div>
+      <div className="canvas-label canvas-label--start">Início</div>
       <Connector />
 
       {/* Insert-before menu */}
@@ -287,7 +287,7 @@ export default function Canvas({ view, addItem, onAddConsumed }: CanvasProps) {
 
       {/* End */}
       <Connector />
-      <div className="canvas-label">Fim</div>
+      <div className="canvas-label canvas-label--end">Fim do fluxo</div>
     </div>
   );
 }

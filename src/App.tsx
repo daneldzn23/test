@@ -26,22 +26,45 @@ const VIEW_LABELS: Record<ViewId, string> = {
   '6': 'Visual + Code',
 };
 
+interface StrategyTab {
+  id: string;
+  name: string;
+  isNew: boolean; // true = empty canvas (new strategy)
+}
+
+let tabSeq = 1;
+
 interface InnerHeaderProps {
+  tabs: StrategyTab[];
+  activeTabId: string;
+  onSelectTab: (id: string) => void;
+  onCloseTab: (id: string) => void;
+  onAddTab: () => void;
   view: ViewId;
   onSetView: (v: ViewId) => void;
 }
 
-function InnerHeader({ view, onSetView }: InnerHeaderProps) {
+function InnerHeader({ tabs, activeTabId, onSelectTab, onCloseTab, onAddTab, view, onSetView }: InnerHeaderProps) {
   const hasCode = view === '6';
   const hasProps = view === '2' || view === '3';
   return (
     <div className="inner-header">
       <div className="inner-tabs">
-        <div className="inner-tab active">
-          MACD*
-          <button style={{ background: 'none', border: 'none', color: '#999', fontSize: 11, cursor: 'pointer', marginLeft: 2 }}>✕</button>
-        </div>
-        <button className="inner-tab-add" title="Nova aba">+</button>
+        {tabs.map(tab => (
+          <div
+            key={tab.id}
+            className={`inner-tab${tab.id === activeTabId ? ' active' : ''}`}
+            onClick={() => onSelectTab(tab.id)}
+          >
+            {tab.name}
+            <button
+              className="inner-tab-close"
+              title="Fechar"
+              onClick={e => { e.stopPropagation(); onCloseTab(tab.id); }}
+            >✕</button>
+          </div>
+        ))}
+        <button className="inner-add-tab" title="Nova estratégia" onClick={onAddTab}>+</button>
       </div>
       <div className="inner-actions">
         <button className="inner-action-btn" title="Buscar"><IcLupa width={14} height={14} /></button>
@@ -66,10 +89,39 @@ function InnerHeader({ view, onSetView }: InnerHeaderProps) {
 export default function App() {
   const [view, setView] = useState<ViewId>('1');
   const [addItem, setAddItem] = useState<string | null>(null);
+  const [tabs, setTabs] = useState<StrategyTab[]>([
+    { id: 'macd', name: 'MACD*', isNew: false },
+  ]);
+  const [activeTabId, setActiveTabId] = useState('macd');
 
-  const isEmpty = view === '4' || view === '5';
+  const activeTab = tabs.find(t => t.id === activeTabId) ?? tabs[0];
+
+  const handleAddTab = () => {
+    const id = `new-${++tabSeq}`;
+    const newTab: StrategyTab = { id, name: 'Nova', isNew: true };
+    setTabs(ts => [...ts, newTab]);
+    setActiveTabId(id);
+  };
+
+  const handleCloseTab = (id: string) => {
+    setTabs(ts => {
+      const next = ts.filter(t => t.id !== id);
+      if (next.length === 0) return ts; // keep at least one tab
+      return next;
+    });
+    setActiveTabId(prev => {
+      if (prev !== id) return prev;
+      const idx = tabs.findIndex(t => t.id === id);
+      const remaining = tabs.filter(t => t.id !== id);
+      return remaining[Math.max(0, idx - 1)]?.id ?? remaining[0].id;
+    });
+  };
+
   const showProps = view === '2' || view === '3';
   const showCode = view === '6';
+
+  // For the active tab: if it's a "new" strategy, force empty canvas
+  const canvasView = activeTab?.isNew ? 'empty' : (view === '4' || view === '5' ? 'empty' : 'full');
 
   return (
     <div className="app">
@@ -78,10 +130,19 @@ export default function App() {
       <div className="content">
         <LeftSidebar onAddBlock={item => setAddItem(item)} />
         <div className="main-pane">
-          <InnerHeader view={view} onSetView={setView} />
+          <InnerHeader
+            tabs={tabs}
+            activeTabId={activeTabId}
+            onSelectTab={setActiveTabId}
+            onCloseTab={handleCloseTab}
+            onAddTab={handleAddTab}
+            view={view}
+            onSetView={setView}
+          />
           <div className="canvas-area">
             <Canvas
-              view={isEmpty ? 'empty' : 'full'}
+              key={activeTabId}
+              view={canvasView}
               addItem={addItem}
               onAddConsumed={() => setAddItem(null)}
             />
