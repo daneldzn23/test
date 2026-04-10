@@ -5,10 +5,10 @@ export function IcRaioxDaAutomaO({ width = 16, height = 16 }: { width?: number; 
   return (
     <><svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clipPath="url(#clip0_115_4943)">
-<g data-figma-bg-blur-radius="3">
+<foreignObject x="-3" y="-3.0061" width="22" height="22"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(1.5px);clip-path:url(#bgblur_2_115_4943_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="3">
 <g clipPath="url(#clip1_115_4943)">
-<rect y="-0.00610352" rx="2" fill="url(#paint0_linear_115_4943)" fill-opacity="0.2"/>
-<g filter="url(#filter1_f_115_4943)">
+<rect y="-0.00610352" width="16" height="16" rx="2" fill="url(#paint0_linear_115_4943)" fillOpacity="0.2"/>
+<g filter="url(#filter1_f_115_4943)" style={{ mixBlendMode: "soft-light" }}>
 <circle cx="8" cy="7.9939" r="6" fill="#1A9EFB"/>
 </g>
 </g>
@@ -22,13 +22,13 @@ export function IcRaioxDaAutomaO({ width = 16, height = 16 }: { width?: number; 
 <path d="M4 1.9939H6V2.9939H7V1.9939H9V2.9939H10V1.9939H12V3.9939L10.5 5.9939H11V6.9939H10L10.5 10.9939H11V11.9939H12V13.9939H4V11.9939H5V10.9939H5.5L6 6.9939H5V5.9939H5.5L4 3.9939V1.9939Z" fill="white"/>
 </g>
 <defs>
-<clipPath id="bgblur_2_115_4943_clip_path" transform="translate(3 3.0061)"><rect y="-0.00610352" rx="2"/>
-</clipPath><filter id="filter1_f_115_4943" x="-6" y="-6.0061" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+<clipPath id="bgblur_2_115_4943_clip_path" transform="translate(3 3.0061)"><rect y="-0.00610352" width="16" height="16" rx="2"/>
+</clipPath><filter id="filter1_f_115_4943" x="-6" y="-6.0061" width="28" height="28" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
 <feFlood floodOpacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="4" result="effect1_foregroundBlur_115_4943"/>
 </filter>
-<filter id="filter2_d_115_4943" x="-1" y="-1.0061" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+<filter id="filter2_d_115_4943" x="-1" y="-1.0061" width="18" height="18" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
 <feFlood floodOpacity="0" result="BackgroundImageFix"/>
 <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
 <feOffset/>
@@ -59,10 +59,10 @@ export function IcRaioxDaAutomaO({ width = 16, height = 16 }: { width?: number; 
 <stop offset="1" stopColor="#B1B1B1"/>
 </linearGradient>
 <clipPath id="clip0_115_4943">
-<rect fill="white"/>
+<rect width="16" height="16" fill="white"/>
 </clipPath>
 <clipPath id="clip1_115_4943">
-<rect y="-0.00610352" rx="2" fill="white"/>
+<rect y="-0.00610352" width="16" height="16" rx="2" fill="white"/>
 </clipPath>
 </defs>
 </svg></>
@@ -170,8 +170,8 @@ export function IcArquivoVerificado({ width = 16, height = 16 }: { width?: numbe
 export function IcAutomaO20({ width = 16, height = 16 }: { width?: number; height?: number }) {
   return (
     <><svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_115_4908)">
-<g clip-path="url(#clip1_115_4908)">
+<g clipPath="url(#clip0_115_4908)">
+<g clipPath="url(#clip1_115_4908)">
 <rect width="16" height="16" rx="2" fill="#081017"/>
 <rect x="0.5" y="0.5" width="15" height="15" rx="1.5" stroke="url(#paint0_linear_115_4908)"/>
 <g opacity="0.8" filter="url(#filter0_f_115_4908)">
@@ -186,36 +186,36 @@ export function IcAutomaO20({ width = 16, height = 16 }: { width?: number; heigh
 <path d="M6 2H4V4L5.5 6H5V7H6L5.5 11H5V12H4V14H12V12H11V11H10.5L10 7H11V6H10.5L12 4V2H10V3H9V2H7V3H6V2Z" fill="url(#paint4_linear_115_4908)"/>
 </g>
 <defs>
-<filter id="filter0_f_115_4908" x="0" y="-2" width="16" height="12" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<filter id="filter0_f_115_4908" x="0" y="-2" width="16" height="12" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
+<feFlood floodOpacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
 <feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_115_4908"/>
 </filter>
 <linearGradient id="paint0_linear_115_4908" x1="8" y1="0" x2="8" y2="16" gradientUnits="userSpaceOnUse">
-<stop stop-color="#99792C"/>
-<stop offset="0.241596" stop-color="#99592C" stop-opacity="0"/>
-<stop offset="0.580025" stop-color="#99592C" stop-opacity="0"/>
-<stop offset="1" stop-color="#99792C"/>
+<stop stopColor="#99792C"/>
+<stop offset="0.241596" stopColor="#99592C" stopOpacity="0"/>
+<stop offset="0.580025" stopColor="#99592C" stopOpacity="0"/>
+<stop offset="1" stopColor="#99792C"/>
 </linearGradient>
 <linearGradient id="paint1_linear_115_4908" x1="4" y1="15.5" x2="12" y2="15.5" gradientUnits="userSpaceOnUse">
-<stop stop-color="#E6C066" stop-opacity="0"/>
-<stop offset="0.5" stop-color="#E6C066"/>
-<stop offset="1" stop-color="#E6C066" stop-opacity="0"/>
+<stop stopColor="#E6C066" stopOpacity="0"/>
+<stop offset="0.5" stopColor="#E6C066"/>
+<stop offset="1" stopColor="#E6C066" stopOpacity="0"/>
 </linearGradient>
 <linearGradient id="paint2_linear_115_4908" x1="4" y1="0.5" x2="12" y2="0.5" gradientUnits="userSpaceOnUse">
-<stop stop-color="#E6C066" stop-opacity="0"/>
-<stop offset="0.5" stop-color="#E6C066"/>
-<stop offset="1" stop-color="#E6C066" stop-opacity="0"/>
+<stop stopColor="#E6C066" stopOpacity="0"/>
+<stop offset="0.5" stopColor="#E6C066"/>
+<stop offset="1" stopColor="#E6C066" stopOpacity="0"/>
 </linearGradient>
 <linearGradient id="paint3_linear_115_4908" x1="0" y1="8.5" x2="16" y2="8.5" gradientUnits="userSpaceOnUse">
-<stop offset="0.15" stop-color="#EBCB4C"/>
-<stop offset="0.347275" stop-color="#E08732"/>
-<stop offset="0.65" stop-color="#E08732"/>
-<stop offset="0.85" stop-color="#EBCB4C"/>
+<stop offset="0.15" stopColor="#EBCB4C"/>
+<stop offset="0.347275" stopColor="#E08732"/>
+<stop offset="0.65" stopColor="#E08732"/>
+<stop offset="0.85" stopColor="#EBCB4C"/>
 </linearGradient>
 <linearGradient id="paint4_linear_115_4908" x1="8.30769" y1="2" x2="8.30769" y2="14" gradientUnits="userSpaceOnUse">
-<stop offset="0.3" stop-color="white"/>
-<stop offset="1" stop-color="#545D64"/>
+<stop offset="0.3" stopColor="white"/>
+<stop offset="1" stopColor="#545D64"/>
 </linearGradient>
 <clipPath id="clip0_115_4908">
 <rect width="16" height="16" rx="2" fill="white"/>
@@ -233,7 +233,7 @@ export function IcBacktest({ width = 16, height = 16 }: { width?: number; height
   return (
     <><svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M7 6H5V3.53125C3.7732 4.62968 3 6.22468 3 8.00098C3.00044 11.3143 5.68656 14.001 9 14.001C10.2259 14.001 11.3655 13.632 12.3154 13.001H15.2432C13.777 14.829 11.5257 16.001 9 16.001C4.58199 16.001 1.00044 12.4189 1 8.00098C1 5.61068 2.04881 3.46557 3.71094 2H1V0H7V6Z" fill="url(#paint0_linear_115_2272)"/>
-<path d="M7 6H5V3.53125C3.7732 4.62968 3 6.22468 3 8.00098C3.00044 11.3143 5.68656 14.001 9 14.001C10.2259 14.001 11.3655 13.632 12.3154 13.001H15.2432C13.777 14.829 11.5257 16.001 9 16.001C4.58199 16.001 1.00044 12.4189 1 8.00098C1 5.61068 2.04881 3.46557 3.71094 2H1V0H7V6Z" fill="black" fill-opacity="0.2"/>
+<path d="M7 6H5V3.53125C3.7732 4.62968 3 6.22468 3 8.00098C3.00044 11.3143 5.68656 14.001 9 14.001C10.2259 14.001 11.3655 13.632 12.3154 13.001H15.2432C13.777 14.829 11.5257 16.001 9 16.001C4.58199 16.001 1.00044 12.4189 1 8.00098C1 5.61068 2.04881 3.46557 3.71094 2H1V0H7V6Z" fill="black" fillOpacity="0.2"/>
 <path d="M15 3H16V10H15V12H14V10H13V3H14V1H15V3ZM10 2H11V9H10V11H9V9H8V2H9V0H10V2Z" fill="url(#paint1_linear_115_2272)"/>
 <defs>
 <linearGradient id="paint0_linear_115_2272" x1="8.12158" y1="3.50021" x2="8.12158" y2="16.001" gradientUnits="userSpaceOnUse">
@@ -252,7 +252,7 @@ export function IcBacktest({ width = 16, height = 16 }: { width?: number; height
 export function IcChevronPixelCima({ width = 16, height = 16 }: { width?: number; height?: number }) {
   return (
     <><svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M9 6H7V7H9V6ZM7 7H6V8H7V7ZM10 7H9V8H10V7ZM6 8H5V9H6V8ZM11 8H10V9H11V8Z" fill="white" fill-opacity="0.2"/>
+<path d="M9 6H7V7H9V6ZM7 7H6V8H7V7ZM10 7H9V8H10V7ZM6 8H5V9H6V8ZM11 8H10V9H11V8Z" fill="white" fillOpacity="0.2"/>
 <path d="M9 5H7V6H9V5ZM7 6H6V7H7V6ZM10 6H9V7H10V6ZM6 7H5V8H6V7ZM11 7H10V8H11V7ZM5 8H4V9H5V8ZM12 8H11V9H12V8Z" fill="#DFDFDF"/>
 </svg></>
   );
@@ -447,7 +447,7 @@ export function IcFecharPequeno({ width = 16, height = 16 }: { width?: number; h
   return (
     <><svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M5 12H4V11H5V12ZM12 12H11V11H12V12ZM6 11H5V10H6V11ZM11 11H10V10H11V11ZM7 10H6V9H7V10ZM10 10H9V9H10V10ZM9 9H7V7H9V9ZM7 7H6V6H7V7ZM10 7H9V6H10V7ZM6 6H5V5H6V6ZM11 6H10V5H11V6ZM5 5H4V4H5V5ZM12 5H11V4H12V5Z" fill="url(#paint0_linear_115_4013)"/>
-<path d="M6 12H5V11H6V12ZM11 12H10V11H11V12ZM5 11H4V10H5V11ZM7 11H6V10H7V11ZM10 11H9V10H10V11ZM12 11H11V10H12V11ZM6 10H5V9H6V10ZM9 10H7V9H9V10ZM11 10H10V9H11V10ZM7 9H6V7H7V9ZM10 9H9V7H10V9ZM6 7H5V6H6V7ZM9 7H7V6H9V7ZM11 7H10V6H11V7ZM5 6H4V5H5V6ZM7 6H6V5H7V6ZM10 6H9V5H10V6ZM12 6H11V5H12V6ZM6 5H5V4H6V5ZM11 5H10V4H11V5Z" fill="white" fill-opacity="0.2"/>
+<path d="M6 12H5V11H6V12ZM11 12H10V11H11V12ZM5 11H4V10H5V11ZM7 11H6V10H7V11ZM10 11H9V10H10V11ZM12 11H11V10H12V11ZM6 10H5V9H6V10ZM9 10H7V9H9V10ZM11 10H10V9H11V10ZM7 9H6V7H7V9ZM10 9H9V7H10V9ZM6 7H5V6H6V7ZM9 7H7V6H9V7ZM11 7H10V6H11V7ZM5 6H4V5H5V6ZM7 6H6V5H7V6ZM10 6H9V5H10V6ZM12 6H11V5H12V6ZM6 5H5V4H6V5ZM11 5H10V4H11V5Z" fill="white" fillOpacity="0.2"/>
 <defs>
 <linearGradient id="paint0_linear_115_4013" x1="8" y1="5" x2="8" y2="11" gradientUnits="userSpaceOnUse">
 <stop stopColor="#DFDFDF"/>
@@ -724,28 +724,29 @@ export function IcOtimizaO({ width = 16, height = 16 }: { width?: number; height
 <stop offset="1" stopColor="#51C3F1"/>
 </linearGradient>
 <clipPath id="clip0_115_4930">
-<rect fill="white"/>
+<rect width="16" height="16" fill="white"/>
 </clipPath>
 </defs>
-</svg></>
+</svg>
+</>
   );
 }
 
 export function IcParar({  }: { width?: number; height?: number }) {
   return (
     <><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_115_4858)">
+<g clipPath="url(#clip0_115_4858)">
 <path d="M6 5.00012C5.44772 5.00012 5 5.44784 5 6.00012V10.0001C5 10.5524 5.44772 11.0001 6 11.0001H10C10.5523 11.0001 11 10.5524 11 10.0001V6.00012C11 5.44784 10.5523 5.00012 10 5.00012H6Z" fill="url(#paint0_linear_115_4858)"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M16 8.00012C16 12.4184 12.4183 16.0001 8 16.0001C3.58172 16.0001 0 12.4184 0 8.00012C0 3.58184 3.58172 0.00012207 8 0.00012207C12.4183 0.00012207 16 3.58184 16 8.00012ZM14.5 8.00012C14.5 11.59 11.5899 14.5001 8 14.5001C4.41015 14.5001 1.5 11.59 1.5 8.00012C1.5 4.41027 4.41015 1.50012 8 1.50012C11.5899 1.50012 14.5 4.41027 14.5 8.00012Z" fill="url(#paint1_linear_115_4858)"/>
+<path fillRule="evenodd" clipRule="evenodd" d="M16 8.00012C16 12.4184 12.4183 16.0001 8 16.0001C3.58172 16.0001 0 12.4184 0 8.00012C0 3.58184 3.58172 0.00012207 8 0.00012207C12.4183 0.00012207 16 3.58184 16 8.00012ZM14.5 8.00012C14.5 11.59 11.5899 14.5001 8 14.5001C4.41015 14.5001 1.5 11.59 1.5 8.00012C1.5 4.41027 4.41015 1.50012 8 1.50012C11.5899 1.50012 14.5 4.41027 14.5 8.00012Z" fill="url(#paint1_linear_115_4858)"/>
 </g>
 <defs>
 <linearGradient id="paint0_linear_115_4858" x1="8" y1="0.00012207" x2="8" y2="16.0001" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FF4949"/>
-<stop offset="1" stop-color="#CC2828"/>
+<stop stopColor="#FF4949"/>
+<stop offset="1" stopColor="#CC2828"/>
 </linearGradient>
 <linearGradient id="paint1_linear_115_4858" x1="8" y1="0.00012207" x2="8" y2="16.0001" gradientUnits="userSpaceOnUse">
-<stop stop-color="#FF4949"/>
-<stop offset="1" stop-color="#CC2828"/>
+<stop stopColor="#FF4949"/>
+<stop offset="1" stopColor="#CC2828"/>
 </linearGradient>
 <clipPath id="clip0_115_4858">
 <rect width="16" height="16" fill="white"/>
