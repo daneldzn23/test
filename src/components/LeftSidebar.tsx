@@ -131,7 +131,7 @@ export default function LeftSidebar({ onAddBlock }: LeftSidebarProps) {
         {/* Collapsed groups */}
         {COLLAPSED_GROUPS.filter(g => filterFn(g.label)).map(g => (
           <div key={g.id} className="sidebar-collapsed" onClick={() => toggleCollapsed(g.id)}>
-            <ChevronRight size={12} color="#777" />
+            {collapsedStates[g.id] ? <ChevronDown size={12} color="#777" /> : <ChevronRight size={12} color="#777" />}
             <span className="sidebar-collapsed-label">{g.label}</span>
           </div>
         ))}

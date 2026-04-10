@@ -169,7 +169,7 @@ export function IcArquivoVerificado({ width = 16, height = 16 }: { width?: numbe
 
 export function IcAutomaO20({ width = 16, height = 16 }: { width?: number; height?: number }) {
   return (
-    <><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <><svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g clip-path="url(#clip0_115_4908)">
 <g clip-path="url(#clip1_115_4908)">
 <rect width="16" height="16" rx="2" fill="#081017"/>
