@@ -17,14 +17,6 @@ import CodePanel from './components/CodePanel';
 // 6. editor + code panel (split)
 type ViewId = '1' | '2' | '3' | '4' | '5' | '6';
 
-const VIEW_LABELS: Record<ViewId, string> = {
-  '1': 'Visual (full)',
-  '2': 'Visual + Props',
-  '3': 'Visual + Props (alt)',
-  '4': 'Empty canvas',
-  '5': 'Empty (alt)',
-  '6': 'Visual + Code',
-};
 
 interface StrategyTab {
   id: string;
@@ -163,19 +155,6 @@ export default function App() {
         </div>
       </div>
 
-      {/* Prototype view switcher */}
-      <div className="view-switcher">
-        {(Object.keys(VIEW_LABELS) as ViewId[]).map(id => (
-          <button
-            key={id}
-            className={view === id ? 'active' : ''}
-            onClick={() => setView(id)}
-            title={VIEW_LABELS[id]}
-          >
-            {id}. {VIEW_LABELS[id]}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
