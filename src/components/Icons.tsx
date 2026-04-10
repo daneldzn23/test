@@ -128,19 +128,19 @@ export function IcAbrirEsquerda({ width = 16, height = 16 }: { width?: number; h
 export function IcAdicionarEstratGia({ width = 16, height = 16 }: { width?: number; height?: number }) {
   return (
     <><svg width={width} height={height} viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path opacity="0.9" fillRule="evenodd" clipRule="evenodd" d="M5 0L0 5V12.25C0 12.7141 0.171228 13.1592 0.475975 13.4874C0.780722 13.8156 1.19402 14 1.625 14H11.375C11.806 14 12.2193 13.8156 12.524 13.4874C12.8288 13.1592 13 12.7141 13 12.25V1.75C13 1.28587 12.8288 0.84075 12.524 0.512562C12.2193 0.184373 11.806 0 11.375 0H5Z" fill="url(#paint0_linear_115_4696)"/>
+<path opacity="0.9" fill-rule="evenodd" clip-rule="evenodd" d="M5 0L0 5V12.25C0 12.7141 0.171228 13.1592 0.475975 13.4874C0.780722 13.8156 1.19402 14 1.625 14H11.375C11.806 14 12.2193 13.8156 12.524 13.4874C12.8288 13.1592 13 12.7141 13 12.25V1.75C13 1.28587 12.8288 0.84075 12.524 0.512562C12.2193 0.184373 11.806 0 11.375 0H5Z" fill="url(#paint0_linear_115_4696)"/>
 <path d="M4 0H5V5H0V4H1V3H2V2H3V1H4V0Z" fill="#797979"/>
 <circle cx="10" cy="10" r="6" fill="url(#paint1_linear_115_4696)"/>
-<rect x="9" y="7" fill="white"/>
-<rect x="7" y="9" fill="white"/>
+<rect x="9" y="7" width="2" height="6" fill="white"/>
+<rect x="7" y="9" width="6" height="2" fill="white"/>
 <defs>
 <linearGradient id="paint0_linear_115_4696" x1="6.5" y1="0" x2="6.5" y2="14" gradientUnits="userSpaceOnUse">
-<stop stopColor="#DFDFDF"/>
-<stop offset="1" stopColor="#B1B1B1"/>
+<stop stop-color="#DFDFDF"/>
+<stop offset="1" stop-color="#B1B1B1"/>
 </linearGradient>
 <linearGradient id="paint1_linear_115_4696" x1="10" y1="4" x2="10" y2="16" gradientUnits="userSpaceOnUse">
-<stop stopColor="#28AF67"/>
-<stop offset="1" stopColor="#168250"/>
+<stop stop-color="#28AF67"/>
+<stop offset="1" stop-color="#168250"/>
 </linearGradient>
 </defs>
 </svg></>

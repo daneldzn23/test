@@ -1,7 +1,16 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { IcLupa, IcList, IcControleAlgoritmos } from './Icons';
+import type { BlockKind } from './Canvas';
 
+// Map sidebar item labels to BlockKind
+const ITEM_KIND_MAP: Record<string, BlockKind> = {
+  'Parâmetros de entrada': 'input-params',
+  'Variáveis':             'variables',
+  'Atribuir valor (:=)':   'assign',
+  'Condição (Se/Então)':   'if',
+  'Plotar no Gráfico':     'plot',
+};
 
 type SidebarGroup = {
   id: string;
@@ -17,7 +26,7 @@ const INITIAL_GROUPS: SidebarGroup[] = [
     label: 'Estrutura',
     open: true,
     icon: <IcList width={14} height={14} />,
-    items: ['Parâmetros de entrada', 'Variáveis', 'Constantes', 'Atribuir valor (:=)'],
+    items: ['Parâmetros de entrada', 'Variáveis', 'Atribuir valor (:=)', 'Plotar no Gráfico'],
   },
   {
     id: 'fluxo',
@@ -37,7 +46,7 @@ const COLLAPSED_GROUPS = [
 const SIDEBAR_TABS = ['Estratégias', 'Ações', 'Label'];
 
 interface LeftSidebarProps {
-  onAddBlock?: (type: string) => void;
+  onAddBlock?: (kind: BlockKind) => void;
 }
 
 export default function LeftSidebar({ onAddBlock }: LeftSidebarProps) {
@@ -58,6 +67,9 @@ export default function LeftSidebar({ onAddBlock }: LeftSidebarProps) {
 
   const filterFn = (label: string) =>
     !search || label.toLowerCase().includes(search.toLowerCase());
+
+  const kindFor = (item: string): BlockKind | null =>
+    ITEM_KIND_MAP[item] ?? null;
 
   return (
     <div className="left-sidebar">
@@ -103,27 +115,33 @@ export default function LeftSidebar({ onAddBlock }: LeftSidebarProps) {
                 <span className="sidebar-group-label">{g.label}</span>
                 {g.open ? <ChevronDown size={12} color="#777" /> : <ChevronRight size={12} color="#777" />}
               </div>
-              {g.open && filtered.map(item => (
-                <div
-                  key={item}
-                  className="sidebar-item"
-                  draggable
-                  onDoubleClick={() => onAddBlock?.(item)}
-                  title={`Duplo-clique ou arraste para adicionar: ${item}`}
-                >
-                  <div className="sidebar-drag-icon">
-                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="3" cy="4" r="1.5" fill="#555" />
-                      <circle cx="9" cy="4" r="1.5" fill="#555" />
-                      <circle cx="3" cy="8" r="1.5" fill="#555" />
-                      <circle cx="9" cy="8" r="1.5" fill="#555" />
-                      <circle cx="3" cy="12" r="1.5" fill="#555" />
-                      <circle cx="9" cy="12" r="1.5" fill="#555" />
-                    </svg>
+              {g.open && filtered.map(item => {
+                const kind = kindFor(item);
+                return (
+                  <div
+                    key={item}
+                    className="sidebar-item"
+                    draggable={!!kind}
+                    onDragStart={e => {
+                      if (kind) e.dataTransfer.setData('block-kind', kind);
+                    }}
+                    onClick={() => { if (kind) onAddBlock?.(kind); }}
+                    title={`Clique ou arraste para adicionar: ${item}`}
+                  >
+                    <div className="sidebar-drag-icon">
+                      <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                        <circle cx="3" cy="4" r="1.5" fill="#555" />
+                        <circle cx="9" cy="4" r="1.5" fill="#555" />
+                        <circle cx="3" cy="8" r="1.5" fill="#555" />
+                        <circle cx="9" cy="8" r="1.5" fill="#555" />
+                        <circle cx="3" cy="12" r="1.5" fill="#555" />
+                        <circle cx="9" cy="12" r="1.5" fill="#555" />
+                      </svg>
+                    </div>
+                    <span className="sidebar-item-label">{item}</span>
                   </div>
-                  <span className="sidebar-item-label">{item}</span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           );
         })}
