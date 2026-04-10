@@ -201,7 +201,7 @@ p { margin: 0; }
 .canvas-area { display: flex; flex: 1; overflow: hidden; }
 .canvas {
   flex: 1; overflow-y: auto; overflow-x: hidden;
-  background: #333;
+  background: #202020;
   display: flex; flex-direction: column; align-items: center;
   padding: 16px 24px 60px;
   gap: 0;
