@@ -4,7 +4,10 @@
       "Bash(npm run:*)",
       "Bash(curl -s http://localhost:4173/test/)",
       "WebFetch(domain:dantunesnelogica-commits.github.io)",
-      "mcp__figma__get_design_context"
+      "mcp__figma__get_design_context",
+      "Bash(npx tsc:*)",
+      "Bash(rm -rf docs)",
+      "Bash(cp -r dist docs)"
     ]
   }
 }

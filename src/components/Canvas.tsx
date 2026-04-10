@@ -1,4 +1,5 @@
-import { Trash2, Plus, GitBranch, BarChart2, Equal, List } from 'lucide-react';
+import { useState } from 'react';
+import { Trash2, Plus, GitBranch, BarChart2, Equal, List, ChevronUp, ChevronDown } from 'lucide-react';
 
 export type CanvasView = 'empty' | 'full';
 export type BlockKind = 'input-params' | 'variables' | 'assign' | 'plot' | 'if';
@@ -145,6 +146,7 @@ interface SubStepProps {
 }
 
 function SubStep({ block, selected, onSelect, onDelete }: SubStepProps) {
+  const [expanded, setExpanded] = useState(true);
   const color = blockColor(block);
   return (
     <div
@@ -154,13 +156,18 @@ function SubStep({ block, selected, onSelect, onDelete }: SubStepProps) {
       <div className="step-header">
         <span className="step-icon">{blockIcon(block)}</span>
         <span className="step-title" style={{ color }}>{blockLabel(block)}</span>
+        <button className="step-collapse" title={expanded ? 'Recolher' : 'Expandir'} onClick={e => { e.stopPropagation(); setExpanded(v => !v); }}>
+          {expanded ? <ChevronUp size={12} color="#777" /> : <ChevronDown size={12} color="#777" />}
+        </button>
         <button className="step-del" title="Excluir" onClick={e => { e.stopPropagation(); onDelete(); }}>
           <Trash2 size={12} />
         </button>
       </div>
-      <div className="step-body">
-        <span className="step-value">{blockDisplayValue(block)}</span>
-      </div>
+      {expanded && (
+        <div className="step-body">
+          <span className="step-value">{blockDisplayValue(block)}</span>
+        </div>
+      )}
     </div>
   );
 }
@@ -178,6 +185,7 @@ interface IfStepProps {
 }
 
 function IfStep({ block, selected, selectedId, pendingInsertAfter, onSelect, onDelete, onDeleteSub, onAddBtnClick }: IfStepProps) {
+  const [expanded, setExpanded] = useState(true);
   return (
     <div
       className={`step step--if${selected ? ' step--selected' : ''}`}
@@ -186,56 +194,63 @@ function IfStep({ block, selected, selectedId, pendingInsertAfter, onSelect, onD
       <div className="step-header">
         <span className="step-icon"><GitBranch size={13} color="#ff9300" /></span>
         <span className="step-title" style={{ color: '#ff9300' }}>Condição (if)</span>
+        <button className="step-collapse" title={expanded ? 'Recolher' : 'Expandir'} onClick={e => { e.stopPropagation(); setExpanded(v => !v); }}>
+          {expanded ? <ChevronUp size={12} color="#777" /> : <ChevronDown size={12} color="#777" />}
+        </button>
         <button className="step-del" title="Excluir" onClick={e => { e.stopPropagation(); onDelete(); }}>
           <Trash2 size={12} />
         </button>
       </div>
-      <div className="step-if-condition">
-        <span className="step-if-kw">if</span>
-        <span className="step-value">{block.expression}</span>
-      </div>
-      <div className="step-branches">
-        {/* Then */}
-        <div className="step-branch">
-          <div className="step-branch-header" style={{ color: '#bff7d8' }}>Then</div>
-          <div className="step-branch-body">
-            {(block.thenBlocks ?? []).map(sub => (
-              <SubStep
-                key={sub.id}
-                block={sub}
-                selected={selectedId === sub.id}
-                onSelect={() => onSelect(sub.id)}
-                onDelete={() => onDeleteSub('then', sub.id)}
+      {expanded && (
+        <div className="step-if-condition">
+          <span className="step-if-kw">if</span>
+          <span className="step-value">{block.expression}</span>
+        </div>
+      )}
+      {expanded && (
+        <div className="step-branches">
+          {/* Then */}
+          <div className="step-branch">
+            <div className="step-branch-header" style={{ color: '#bff7d8' }}>Then</div>
+            <div className="step-branch-body">
+              {(block.thenBlocks ?? []).map(sub => (
+                <SubStep
+                  key={sub.id}
+                  block={sub}
+                  selected={selectedId === sub.id}
+                  onSelect={() => onSelect(sub.id)}
+                  onDelete={() => onDeleteSub('then', sub.id)}
+                />
+              ))}
+              <AddBetweenBtn
+                id={`then-end-${block.id}`}
+                pending={pendingInsertAfter === `then-end-${block.id}`}
+                onClick={() => onAddBtnClick(`then-end-${block.id}`)}
               />
-            ))}
-            <AddBetweenBtn
-              id={`then-end-${block.id}`}
-              pending={pendingInsertAfter === `then-end-${block.id}`}
-              onClick={() => onAddBtnClick(`then-end-${block.id}`)}
-            />
+            </div>
+          </div>
+          {/* Else */}
+          <div className="step-branch">
+            <div className="step-branch-header" style={{ color: '#ff6d63' }}>Else</div>
+            <div className="step-branch-body">
+              {(block.elseBlocks ?? []).map(sub => (
+                <SubStep
+                  key={sub.id}
+                  block={sub}
+                  selected={selectedId === sub.id}
+                  onSelect={() => onSelect(sub.id)}
+                  onDelete={() => onDeleteSub('else', sub.id)}
+                />
+              ))}
+              <AddBetweenBtn
+                id={`else-end-${block.id}`}
+                pending={pendingInsertAfter === `else-end-${block.id}`}
+                onClick={() => onAddBtnClick(`else-end-${block.id}`)}
+              />
+            </div>
           </div>
         </div>
-        {/* Else */}
-        <div className="step-branch">
-          <div className="step-branch-header" style={{ color: '#ff6d63' }}>Else</div>
-          <div className="step-branch-body">
-            {(block.elseBlocks ?? []).map(sub => (
-              <SubStep
-                key={sub.id}
-                block={sub}
-                selected={selectedId === sub.id}
-                onSelect={() => onSelect(sub.id)}
-                onDelete={() => onDeleteSub('else', sub.id)}
-              />
-            ))}
-            <AddBetweenBtn
-              id={`else-end-${block.id}`}
-              pending={pendingInsertAfter === `else-end-${block.id}`}
-              onClick={() => onAddBtnClick(`else-end-${block.id}`)}
-            />
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 }
@@ -269,6 +284,41 @@ function AddBetweenBtn({ pending, onClick }: AddBetweenBtnProps) {
 // ─── Connector ────────────────────────────────────────────────────────────────
 function Connector() {
   return <div className="canvas-connector" style={{ height: 32 }} />;
+}
+
+// ─── Regular step ─────────────────────────────────────────────────────────────
+interface RegularStepProps {
+  block: Block;
+  selected: boolean;
+  onSelect: () => void;
+  onDelete: () => void;
+}
+
+function RegularStep({ block, selected, onSelect, onDelete }: RegularStepProps) {
+  const [expanded, setExpanded] = useState(true);
+  const color = blockColor(block);
+  return (
+    <div
+      className={`step${selected ? ' step--selected' : ''}`}
+      onClick={e => { e.stopPropagation(); onSelect(); }}
+    >
+      <div className="step-header">
+        <span className="step-icon">{blockIcon(block)}</span>
+        <span className="step-title" style={{ color }}>{blockLabel(block)}</span>
+        <button className="step-collapse" title={expanded ? 'Recolher' : 'Expandir'} onClick={e => { e.stopPropagation(); setExpanded(v => !v); }}>
+          {expanded ? <ChevronUp size={12} color="#777" /> : <ChevronDown size={12} color="#777" />}
+        </button>
+        <button className="step-del" title="Excluir" onClick={e => { e.stopPropagation(); onDelete(); }}>
+          <Trash2 size={12} />
+        </button>
+      </div>
+      {expanded && (
+        <div className="step-body">
+          <span className="step-value">{blockDisplayValue(block)}</span>
+        </div>
+      )}
+    </div>
+  );
 }
 
 // ─── Canvas ───────────────────────────────────────────────────────────────────
@@ -348,21 +398,12 @@ export default function Canvas({
               onAddBtnClick={onAddBtnClick}
             />
           ) : (
-            <div
-              className={`step${selectedId === b.id ? ' step--selected' : ''}`}
-              onClick={e => { e.stopPropagation(); onSelectBlock(b.id); }}
-            >
-              <div className="step-header">
-                <span className="step-icon">{blockIcon(b)}</span>
-                <span className="step-title" style={{ color: blockColor(b) }}>{blockLabel(b)}</span>
-                <button className="step-del" title="Excluir" onClick={e => { e.stopPropagation(); onDeleteBlock(b.id); }}>
-                  <Trash2 size={12} />
-                </button>
-              </div>
-              <div className="step-body">
-                <span className="step-value">{blockDisplayValue(b)}</span>
-              </div>
-            </div>
+            <RegularStep
+              block={b}
+              selected={selectedId === b.id}
+              onSelect={() => onSelectBlock(b.id)}
+              onDelete={() => onDeleteBlock(b.id)}
+            />
           )}
           <Connector />
           <div

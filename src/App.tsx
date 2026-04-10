@@ -29,9 +29,11 @@ interface InnerHeaderProps {
   onAddTab: () => void;
   view: ViewId;
   onSetView: (v: ViewId) => void;
+  showSidebar: boolean;
+  onToggleSidebar: () => void;
 }
 
-function InnerHeader({ tabs, activeTabId, onSelectTab, onCloseTab, onAddTab, view, onSetView }: InnerHeaderProps) {
+function InnerHeader({ tabs, activeTabId, onSelectTab, onCloseTab, onAddTab, view, onSetView, showSidebar, onToggleSidebar }: InnerHeaderProps) {
   const hasCode  = view === '6';
   const hasProps = view === '2';
   return (
@@ -61,13 +63,17 @@ function InnerHeader({ tabs, activeTabId, onSelectTab, onCloseTab, onAddTab, vie
           title="Painel de código"
           onClick={() => onSetView(hasCode ? '1' : '6')}
         ><IcCode width={14} height={14} /></button>
+        <button className="inner-action-btn" title="Painel inferior"><IcAbrirAbaixo width={14} height={14} /></button>
         <button
           className={`inner-action-btn${hasProps ? ' active' : ''}`}
           title="Painel de propriedades"
           onClick={() => onSetView(hasProps ? '1' : '2')}
+        ><IcAbrirDireita width={14} height={14} /></button>
+        <button
+          className={`inner-action-btn${showSidebar ? ' active' : ''}`}
+          title="Painel lateral"
+          onClick={onToggleSidebar}
         ><IcAbrirEsquerda width={14} height={14} /></button>
-        <button className="inner-action-btn" title="Painel inferior"><IcAbrirAbaixo width={14} height={14} /></button>
-        <button className="inner-action-btn" title="Painel direito"><IcAbrirDireita width={14} height={14} /></button>
       </div>
     </div>
   );
@@ -126,6 +132,7 @@ function deleteBlock(blocks: Block[], id: string): Block[] {
 // ─── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
   const [view, setView] = useState<ViewId>('1');
+  const [showSidebar, setShowSidebar] = useState(true);
   const [tabs, setTabs] = useState<StrategyTab[]>([{
     id: 'macd',
     name: 'MACD',
@@ -255,7 +262,7 @@ export default function App() {
       <TopHeader />
       <EditorToolbar />
       <div className="content">
-        <LeftSidebar onAddBlock={handleSidebarAdd} />
+        {showSidebar && <LeftSidebar onAddBlock={handleSidebarAdd} />}
         <div className="main-pane">
           <InnerHeader
             tabs={tabs}
@@ -265,6 +272,8 @@ export default function App() {
             onAddTab={handleAddTab}
             view={view}
             onSetView={setView}
+            showSidebar={showSidebar}
+            onToggleSidebar={() => setShowSidebar(s => !s)}
           />
           <div className="canvas-area">
             <Canvas
