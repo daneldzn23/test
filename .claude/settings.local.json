@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(npm run:*)",
-      "Bash(curl -s http://localhost:4173/test/)"
+      "Bash(curl -s http://localhost:4173/test/)",
+      "WebFetch(domain:dantunesnelogica-commits.github.io)",
+      "mcp__figma__get_design_context"
     ]
   }
 }

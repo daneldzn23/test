@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Trash2, Plus, GitBranch, BarChart2, Equal } from 'lucide-react';
 
 export type CanvasView = 'empty' | 'full';
@@ -190,10 +190,57 @@ function InputParamsBlock({ block, onDelete }: SimpleBlockProps) {
   );
 }
 
+// ─── Code generation ─────────────────────────────────────────────────────────
+export function generateCode(blocks: Block[]): string {
+  const inputBlocks = blocks.filter(b => b.kind === 'input-params');
+  const varBlocks = blocks.filter(b => b.kind === 'variables');
+  const codeBlocks = blocks.filter(b => b.kind !== 'input-params' && b.kind !== 'variables');
+
+  const lines: string[] = [];
+
+  if (inputBlocks.length > 0) {
+    lines.push('input');
+    inputBlocks.forEach(b => {
+      b.value.split(';').map(s => s.trim()).filter(Boolean).forEach(p => {
+        lines.push(`  ${p};`);
+      });
+    });
+    lines.push('');
+  }
+
+  if (varBlocks.length > 0) {
+    lines.push('var');
+    varBlocks.forEach(b => {
+      b.value.split(';').map(s => s.trim()).filter(Boolean).forEach(v => {
+        const clean = v.replace(/^var\s+/i, '').trim();
+        if (clean) lines.push(`  ${clean};`);
+      });
+    });
+    lines.push('');
+  }
+
+  lines.push('begin');
+  codeBlocks.forEach(b => {
+    if (b.kind === 'if') {
+      lines.push(`  if ${b.value} then`);
+      lines.push('  begin');
+      lines.push('    // then branch');
+      lines.push('  end;');
+    } else if (b.kind === 'assign') {
+      lines.push(`  ${b.value};`);
+    } else if (b.kind === 'plot') {
+      lines.push(`  ${b.value};`);
+    }
+  });
+  lines.push('end;');
+
+  return lines.join('\n');
+}
+
 // ─── Canvas ───────────────────────────────────────────────────────────────────
 const DEFAULT_BLOCKS: Block[] = [
   { id: uid(), kind: 'input-params', value: 'FastPeriod(12); SlowPeriod(26); TriggerPeriod(9)' },
-  { id: uid(), kind: 'variables', value: 'var sFast: Float; sSlow: Float; sTrigger: Float' },
+  { id: uid(), kind: 'variables', value: 'sFast: Float; sSlow: Float; sTrigger: Float' },
   { id: uid(), kind: 'if', value: '(CurrentBar > SlowPeriod)' },
 ];
 
@@ -201,6 +248,8 @@ interface CanvasProps {
   view: CanvasView;
   addItem?: string | null;
   onAddConsumed?: () => void;
+  onDirty?: () => void;
+  onCodeChange?: (code: string) => void;
 }
 
 const BLOCK_MENU = [
@@ -210,9 +259,22 @@ const BLOCK_MENU = [
   { kind: 'input-params' as BlockKind, label: 'Parâmetros de entrada', value: '' },
 ];
 
-export default function Canvas({ view, addItem, onAddConsumed }: CanvasProps) {
+export default function Canvas({ view, addItem, onAddConsumed, onDirty, onCodeChange }: CanvasProps) {
   const [blocks, setBlocks] = useState<Block[]>(view === 'full' ? DEFAULT_BLOCKS : []);
-  const [showMenu, setShowMenu] = useState<string | null>(null); // id of add-btn showing menu
+  const [showMenu, setShowMenu] = useState<string | null>(null);
+  const isFirstRender = useRef(true);
+
+  // Notify parent when blocks change (skip initial mount)
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      // Emit initial code without marking dirty
+      onCodeChange?.(generateCode(blocks));
+      return;
+    }
+    onDirty?.();
+    onCodeChange?.(generateCode(blocks));
+  }, [blocks]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Consume addItem from sidebar double-click
   useEffect(() => {

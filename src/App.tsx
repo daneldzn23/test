@@ -30,6 +30,8 @@ interface StrategyTab {
   id: string;
   name: string;
   isNew: boolean; // true = empty canvas (new strategy)
+  isDirty: boolean;
+  code: string;
 }
 
 let tabSeq = 1;
@@ -56,7 +58,7 @@ function InnerHeader({ tabs, activeTabId, onSelectTab, onCloseTab, onAddTab, vie
             className={`inner-tab${tab.id === activeTabId ? ' active' : ''}`}
             onClick={() => onSelectTab(tab.id)}
           >
-            {tab.name}
+            {tab.name}{tab.isDirty ? '*' : ''}
             <button
               className="inner-tab-close"
               title="Fechar"
@@ -90,7 +92,7 @@ export default function App() {
   const [view, setView] = useState<ViewId>('1');
   const [addItem, setAddItem] = useState<string | null>(null);
   const [tabs, setTabs] = useState<StrategyTab[]>([
-    { id: 'macd', name: 'MACD*', isNew: false },
+    { id: 'macd', name: 'MACD', isNew: false, isDirty: false, code: '' },
   ]);
   const [activeTabId, setActiveTabId] = useState('macd');
 
@@ -98,7 +100,7 @@ export default function App() {
 
   const handleAddTab = () => {
     const id = `new-${++tabSeq}`;
-    const newTab: StrategyTab = { id, name: 'Nova', isNew: true };
+    const newTab: StrategyTab = { id, name: 'Nova', isNew: true, isDirty: true, code: '' };
     setTabs(ts => [...ts, newTab]);
     setActiveTabId(id);
   };
@@ -106,7 +108,7 @@ export default function App() {
   const handleCloseTab = (id: string) => {
     setTabs(ts => {
       const next = ts.filter(t => t.id !== id);
-      if (next.length === 0) return ts; // keep at least one tab
+      if (next.length === 0) return ts;
       return next;
     });
     setActiveTabId(prev => {
@@ -117,10 +119,17 @@ export default function App() {
     });
   };
 
+  const markDirty = () => {
+    setTabs(ts => ts.map(t => t.id === activeTabId ? { ...t, isDirty: true } : t));
+  };
+
+  const updateCode = (code: string) => {
+    setTabs(ts => ts.map(t => t.id === activeTabId ? { ...t, code } : t));
+  };
+
   const showProps = view === '2' || view === '3';
   const showCode = view === '6';
 
-  // For the active tab: if it's a "new" strategy, force empty canvas
   const canvasView = activeTab?.isNew ? 'empty' : (view === '4' || view === '5' ? 'empty' : 'full');
 
   return (
@@ -145,9 +154,11 @@ export default function App() {
               view={canvasView}
               addItem={addItem}
               onAddConsumed={() => setAddItem(null)}
+              onDirty={markDirty}
+              onCodeChange={updateCode}
             />
             {showProps && <PropertiesPanel />}
-            {showCode && <CodePanel />}
+            {showCode && <CodePanel code={activeTab?.code ?? ''} />}
           </div>
         </div>
       </div>
